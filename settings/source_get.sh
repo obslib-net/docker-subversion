@@ -39,7 +39,7 @@ wget https://www.sqlite.org/${SQLITE_VERSION_REL_YEAR}/${SQLITE_SOURCE}.zip &
 wget https://archive.apache.org/dist/subversion/${SUBVERSION_SOURCE}.tar.gz &
 
 
-if [ "${BUILD_TARGET}" = "httpd_svn" ]; then
+if [ "${BUILD_TARGET}" = "r1_httpd_svn" ]; then
     # HTTPD INIT
     ## SET HTTPD-VERSION
     PCRE2_SOURCE="pcre2-${PCRE2_VERSION}"
@@ -60,7 +60,7 @@ echo "/usr/local/subversion/lib" >> /etc/ld.so.conf.d/subversion.conf
 LD_LIBRARY_PATH=/usr/local/subversion/lib
 LD_RUN_PATH=/usr/local/subversion/lib
 
-if [ "${BUILD_TARGET}" = "httpd_svn" ]; then
+if [ "${BUILD_TARGET}" = "r1_httpd_svn" ]; then
     echo "/usr/local/httpd/lib" >> /etc/ld.so.conf.d/subversion.conf
     LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/httpd/lib
     LD_RUN_PATH=${LD_RUN_PATH}:/usr/local/httpd/lib
