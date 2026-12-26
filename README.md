@@ -14,14 +14,14 @@ The latest Subversion version included is **1.14.5**.
 | **Name** | **Version** | **Image Update** | **Remark** |
 |:---:|:---:|:---:|:---:|
 | base-image          | -      | -              | debian:oldstable-slim |
-| zlib                | 1.3.2  | **2026-07-27** | |
-| expat               | 2.8.2  | **2026-07-27** | |
-| libressl            | 4.3.2  | **2026-07-27** | httpd_svn only |
+| zlib                | 1.4    | **2026-12-27** | |
+| expat               | 2.8.5  | **2026-12-27** | |
+| libressl            | 4.3.6  | **2026-12-27** | httpd_svn only |
 | apr                 | 1.7.6  |   2025-07-05   | |
-| apr-util            | 1.6.3  |   2023-02-12   | |
-| pcre2               | 10.47  | **2026-07-27** | httpd_svn only |
-| httpd               | 2.4.68 | **2026-07-27**	| httpd_svn only |
-| sqlite-amalgamation | 3.53.4 | **2026-07-27** | |
+| apr-util            | 1.6.6  | **2026-12-27** | |
+| pcre2               | 10.50  | **2026-12-27** | httpd_svn only |
+| httpd               | 2.4.72 | **2026-07-27**	| httpd_svn only |
+| sqlite-amalgamation | 3.55.0 | **2026-07-27** | |
 | subversion          | 1.14.5 |   2024-12-22   | |
 
 ### subversion module version
@@ -35,8 +35,8 @@ The latest Subversion version included is **1.14.5**.
 ## service type
 | **service type** | **github branch(URL)**                                                                           | ** summary (protocol) **                  |
 |:-----------------|:-------------------------------------------------------------------------------------------------|:------------------------------------------|
-| svnserve         | [r0/svnserve/v1.14](https://github.com/obslib-net/docker-subversion/tree/r0/svnserve/v1.14)      | subversion standalone server (use svn://) |
-| httpd_svn        | [r1/httpd_svn/v1.14](https://github.com/obslib-net/docker-subversion/tree/r1/httpd_svn/v1.14)    | httpd(apache) + mod_dav_svn (use http://) |
+| r0_svnserve      | [r0_svnserve](https://github.com/obslib-net/docker-subversion)                                   | subversion standalone server (use svn://) |
+| r1_httpd_svn     | [r1_httpd_svn](https://github.com/obslib-net/docker-subversion)                                  | httpd(apache) + mod_dav_svn (use http://) |
 
 ## container setting
 * repository path : /var/svn/repos
