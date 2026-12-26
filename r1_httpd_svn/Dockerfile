@@ -1,11 +1,11 @@
 
 FROM debian:oldstable AS build
 
-ARG BUILD_TARGET=httpd_svn
+ARG BUILD_TARGET=r1_httpd_svn
 ARG BUILD_VERSION=undefined
 
-COPY build_template/source_version.sh                                   /usr/local/src/source_version.sh
-COPY build_template/source_get.sh                                       /usr/local/src/source_get.sh
+COPY settings/source_version.sh                                         /usr/local/src/source_version.sh
+COPY settings/source_get.sh                                             /usr/local/src/source_get.sh
 COPY ${BUILD_TARGET}/${BUILD_VERSION}/source_version_custom.sh          /usr/local/src/source_version_custom.sh
 COPY ${BUILD_TARGET}/build_target.sh                                    /usr/local/src/build_target.sh
 
