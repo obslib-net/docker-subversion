@@ -1,7 +1,7 @@
 
 FROM debian:oldstable AS build
 
-ARG BUILD_TARGET=svnserve
+ARG BUILD_TARGET=r0_svnserve
 ARG BUILD_VERSION=undefined
 
 COPY settings/source_version.sh                                         /usr/local/src/source_version.sh
