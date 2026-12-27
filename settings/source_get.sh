@@ -39,7 +39,7 @@ wget https://www.sqlite.org/${SQLITE_VERSION_REL_YEAR}/${SQLITE_SOURCE}.zip &
 wget https://archive.apache.org/dist/subversion/${SUBVERSION_SOURCE}.tar.gz &
 
 
-if [ "${BUILD_TARGET}" = "r1_httpd_svn" ]; then
+if [ "${BUILD_TARGET}" = "r1_httpd_svn" ] || [ "${BUILD_TARGET}" = "r2_supervisord" ]; then
     # HTTPD INIT
     ## SET HTTPD-VERSION
     PCRE2_SOURCE="pcre2-${PCRE2_VERSION}"
