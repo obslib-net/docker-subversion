@@ -8,9 +8,9 @@ COPY settings/source_version.sh                                         /usr/loc
 COPY settings/source_get.sh                                             /usr/local/src/source_get.sh
 COPY ${BUILD_TARGET}/${BUILD_VERSION}/source_version_custom.sh          /usr/local/src/source_version_custom.sh
 COPY ${BUILD_TARGET}/build_target.sh                                    /usr/local/src/build_target.sh
+RUN  chmod 755 /usr/local/src/*.sh
 
-RUN  chmod 755 /usr/local/src/*.sh                                            \
- &&  /usr/local/src/build_target.sh
+RUN  /usr/local/src/build_target.sh
 
 COPY ${BUILD_TARGET}/resources/                                         /usr/local/
 RUN  chmod 755 /usr/local/subversion/bin/entrypoint_svnserve.sh               \
