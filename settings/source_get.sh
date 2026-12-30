@@ -31,13 +31,12 @@ SUBVERSION_SOURCE="subversion-${SUBVERSION_VERSION}"
 
 
 ## GET SOURCE EXTEND LIB
-wget https://www.zlib.net/${ZLIB_SOURCE}.tar.gz &
-wget https://github.com/libexpat/libexpat/releases/download/${EXPAT_PREFIX}/${EXPAT_SOURCE}.tar.gz &
-wget https://dist.apache.org/repos/dist/release/apr/${APR_SOURCE}.tar.gz &
-wget https://dist.apache.org/repos/dist/release/apr/${APR_UTIL_SOURCE}.tar.gz &
-wget https://www.sqlite.org/${SQLITE_VERSION_REL_YEAR}/${SQLITE_SOURCE}.zip &
-wget https://archive.apache.org/dist/subversion/${SUBVERSION_SOURCE}.tar.gz &
-
+wget -O zlib.tar.gz                  https://www.zlib.net/${ZLIB_SOURCE}.tar.gz &
+wget -O expat.tar.gz                 https://github.com/libexpat/libexpat/releases/download/${EXPAT_PREFIX}/${EXPAT_SOURCE}.tar.gz &
+wget -O apr.tar.gz                   https://dist.apache.org/repos/dist/release/apr/${APR_SOURCE}.tar.gz &
+wget -O apr-util.tar.gz              https://dist.apache.org/repos/dist/release/apr/${APR_UTIL_SOURCE}.tar.gz &
+wget -O sqlite-amalgamation.zip      https://www.sqlite.org/${SQLITE_VERSION_REL_YEAR}/${SQLITE_SOURCE}.zip &
+wget -O subversion.tar.gz            https://archive.apache.org/dist/subversion/${SUBVERSION_SOURCE}.tar.gz &
 
 if [ "${BUILD_TARGET}" = "r1_httpd_svn" ] || [ "${BUILD_TARGET}" = "r2_supervisord" ]; then
     # HTTPD INIT
@@ -47,9 +46,10 @@ if [ "${BUILD_TARGET}" = "r1_httpd_svn" ] || [ "${BUILD_TARGET}" = "r2_superviso
     LIBRESSL_SOURCE="libressl-${LIBRESSL_VERSION}"
 
     ## GET HTTPD
-    wget https://cdn.openbsd.org/pub/OpenBSD/LibreSSL/${LIBRESSL_SOURCE}.tar.gz &
-    wget https://github.com/PCRE2Project/pcre2/releases/download/${PCRE2_SOURCE}/${PCRE2_SOURCE}.tar.gz &
-    wget https://dist.apache.org/repos/dist/release/httpd/${HTTPD_SOURCE}.tar.gz &
+    wget -O libressl.tar.gz              https://cdn.openbsd.org/pub/OpenBSD/LibreSSL/${LIBRESSL_SOURCE}.tar.gz &
+    wget -O pcre2.tar.gz                 https://github.com/PCRE2Project/pcre2/releases/download/${PCRE2_SOURCE}/${PCRE2_SOURCE}.tar.gz &
+    wget -O httpd.tar.gz                 https://dist.apache.org/repos/dist/release/httpd/${HTTPD_SOURCE}.tar.gz &
+    wget -O mod_authn_sasl.c             https://github.com/obslib-net/mod-authn-sasl/raw/refs/heads/develop/a24-mod-authn-sasl/mod_authn_sasl.c &
 fi
 
 # Wait for all background wget processes to finish

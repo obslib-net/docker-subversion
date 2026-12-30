@@ -12,7 +12,7 @@ RUN  chmod 755 /usr/local/src/*.sh
 
 RUN  /usr/local/src/build_target.sh
 
-COPY ${BUILD_TARGET}/resources/                                         /usr/local/
+COPY ${BUILD_TARGET}/resources/                                         /
 RUN  chmod 755 /usr/local/subversion/bin/entrypoint_svnserve.sh               \
                /usr/local/subversion/bin/entrypoint_httpd.sh                  \
                /usr/local/subversion/bin/entrypoint.sh
@@ -23,7 +23,7 @@ COPY --from=build /usr/local/subversion                                 /usr/loc
 RUN set -eux                                                                  \
  && apt-get update                                                            \
  && apt-get install -y                                                        \
-        libsasl2-2                                                            \
+        sasl2-bin libsasl2-modules                                            \
         libldap-2.5-0                                                         \
         supervisor                                                            \
  && apt-get -y clean                                                          \
